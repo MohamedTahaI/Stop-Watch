@@ -33,7 +33,7 @@ A 6-digit stopwatch built on the ATmega32 microcontroller in C. It counts hours,
 
 ## How It Works
 
-- **Timer1 (CTC mode)** generates an interrupt about once per second. The ISR sets a flag, and the main loop then increments the time.
+- **Timer1 (CTC mode)** generates an interrupt about once per second (1 MHz clock, compare value 977). The ISR sets a flag, and the main loop then increments the time.
 - **Display multiplexing:** the main loop cycles through the six digits, enabling one digit at a time and sending its value to the decoder, with a 1 ms delay per digit.
 - **INT0 (Reset):** clears the timer counter and all time digits.
 - **INT1 (Pause):** disables the Timer1 compare interrupt, so the time stops counting.
@@ -60,12 +60,13 @@ Stop Watch/
 
 ### Build
 
-1. Open Eclipse and import the project from `Project_Eclipse_WS/`.
-2. Build the project to generate the `.hex` file.
+1. In Eclipse, create a new AVR C project for the `atmega32` with a clock frequency of 1000000 Hz.
+2. Add `Stop Watch/Project_Eclipse_WS/stopwatch/stopwatch.c`.
+3. Build the project.
 
 ### Run the Simulation
 
-1. Open `Proteus/New Project.pdsprj` in Proteus.
-2. Double-click the ATmega32 and set **Program File** to the generated `.hex` file.
+1. Open `Stop Watch/Proteus/New Project.pdsprj` in Proteus.
+2. Double-click the ATmega32 and set **Program File** to your build output, or to the prebuilt `Debug/stopwatch.elf`.
 3. Run the simulation and use the buttons to reset, pause, and resume the stopwatch.
 
