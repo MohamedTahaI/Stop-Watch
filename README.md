@@ -69,6 +69,3 @@ Stop Watch/
 2. Double-click the ATmega32 and set **Program File** to the generated `.hex` file.
 3. Run the simulation and use the buttons to reset, pause, and resume the stopwatch.
 
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
