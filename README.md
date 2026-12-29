@@ -12,7 +12,7 @@ A 6-digit stopwatch built on the ATmega32 microcontroller in C. It counts hours,
 
 ## Circuit Schematic
 
-![Circuit Schematic](docs/schematic.png)
+![Circuit Schematic](schematic.png)
 
 ## Hardware Components
 
